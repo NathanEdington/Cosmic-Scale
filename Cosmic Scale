@@ -1,6 +1,5 @@
 #include <stdio.h>
 //used ai to get the prototypes for the functions and that is it.
-//as of right now the vertical function only works once ask if there is a better way than just adding variables
 double lbs_to_kg(double pounds);
 double kg_to_lbs(double kilograms);
 double weight_to_mercury(double weight, char unit);
