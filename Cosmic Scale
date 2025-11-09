@@ -1,0 +1,262 @@
+#include <stdio.h>
+//used ai to get the prototypes for the functions and that is it.
+//as of right now the vertical function only works once ask if there is a better way than just adding variables
+double lbs_to_kg(double pounds);
+double kg_to_lbs(double kilograms);
+double weight_to_mercury(double weight, char unit);
+double weight_to_venus(double weight, char unit);
+double weight_to_mars(double weight, char unit);
+double weight_to_jupiter(double weight, char unit);
+double weight_to_saturn(double weight, char unit);
+double weight_to_uranus(double weight, char unit);
+double weight_to_neptune(double weight, char unit);
+double planet_vertical(double earth_vertical, double gravity_factor);
+
+int main () {
+    double weight_lbs = 0;
+    double weight_kg = 0;
+    int kg_lbs = 0;
+    int flag = 0;
+    int planet = 0;
+    int selection = 0;
+    double weight = 0;
+    double vertical = 0;
+    double earth_vertical = 0;
+    
+    printf("do you want to use 1) lbs or 2) kg. Type the number of what you want \n");
+    scanf("%d", &kg_lbs);
+    if(kg_lbs == 1){ 
+        printf("how much do you weigh in lbs \n");
+        scanf("%lf", &weight_lbs);
+        weight_kg = lbs_to_kg(weight_lbs);
+        printf("you weigh %.1f in kg \n", weight_kg);
+    }
+    else if(kg_lbs == 2) {
+        printf("how much do you weigh in kg \n");
+        scanf("%lf", &weight_kg);
+        weight_lbs = kg_to_lbs(weight_kg);
+        printf("you weigh %.1f in lbs \n", weight_lbs);
+    }
+    else {
+        printf("invalid option\n");
+    }
+    printf("how high in inches can you jump");
+    scanf("%lf", &earth_vertical);
+    while(flag == 0) {
+        printf("1) weight on mercury \n");
+            printf("2) weight on venus \n");
+            printf("3) weight on mars \n");
+            printf("4) weight on jupiter \n");
+            printf("5) weight on saturn \n");
+            printf("6) weight on uranus \n");
+            printf("7) weight on neptune \n");
+            printf("8) exit");
+            scanf("%d", &planet);
+        switch(planet) {
+            case 1 :
+            printf("would you like to use 1)lbs or 2)kg. Type the number of what you want");
+            scanf("%d", &selection);
+            if(selection == 1) {
+                weight = weight_to_mercury(weight_lbs, 'l');
+                printf("your weight on mercury is %.1f in lbs \n", weight);
+            }
+            if(selection == 2) {
+                weight = weight_to_mercury(weight_kg, 'k');
+                printf("your weight on mercury is %.1f in kg \n", weight);
+            }
+            vertical = planet_vertical(earth_vertical, 0.378);
+            printf("your vertical is %.1f inches on mercury \n", vertical);
+            break;
+            case 2 :
+            printf("would you like to use 1)lbs or 2)kg. Type the number of what you want");
+            scanf("%d", &selection);
+            if(selection == 1) {
+                weight = weight_to_venus(weight_lbs, 'l');
+                printf("your weight on venus is %.1f in lbs \n", weight);
+            }
+            if(selection == 2) {
+                weight = weight_to_venus(weight_kg, 'k');
+                printf("your weight on venus is %.1f in kg \n", weight);
+            }
+            vertical = planet_vertical(earth_vertical, 0.907);
+            printf("your vertical is %.1f inches on venus \n", vertical);
+            break;
+            case 3 :
+            printf("would you like to use 1)lbs or 2)kg. Type the number of what you want");
+            scanf("%d", &selection);
+            if(selection == 1) {
+                weight = weight_to_mars(weight_lbs, 'l');
+                printf("your weight on mars is %.1f in lbs \n", weight);
+            }
+            if(selection == 2) {
+                weight = weight_to_mars(weight_kg, 'k');
+                printf("your weight on mars is %.1f in kg \n", weight);
+            }
+            vertical = planet_vertical(earth_vertical, 0.377);
+            printf("your vertical is %.1f inches on mars \n", vertical);
+            break;
+            case 4:
+            printf("would you like to use 1)lbs or 2)kg. Type the number of what you want");
+            scanf("%d", &selection);
+            if(selection == 1) {
+                weight = weight_to_jupiter(weight_lbs, 'l');
+                printf("your weight on jupiter is %.1f in lbs \n", weight);
+            }
+            if(selection == 2) {
+                weight = weight_to_jupiter(weight_kg, 'k');
+                printf("your weight on jupiter is %.1f in kg \n", weight);
+            }
+            vertical = planet_vertical(earth_vertical, 2.527);
+            printf("your vertical is %.1f inches on jupiter \n", vertical);
+            break;
+            case 5 :
+            printf("would you like to use 1)lbs or 2)kg. Type the number of what you want");
+            scanf("%d", &selection);
+            if(selection == 1) {
+                weight = weight_to_saturn(weight_lbs, 'l');
+                printf("your weight on saturn is %.1f in lbs \n", weight);
+            }
+            if(selection == 2) {
+                weight = weight_to_saturn(weight_kg, 'k');
+                printf("your weight on saturn is %.1f in kg \n", weight);
+            }
+            vertical = planet_vertical(earth_vertical, 1.064);
+            printf("your vertical is %.1f inches on saturn \n", vertical);
+            break;
+            case 6 :
+            printf("would you like to use 1)lbs or 2)kg. Type the number of what you want");
+            scanf("%d", &selection);
+            if(selection == 1) {
+                weight = weight_to_uranus(weight_lbs, 'l');
+                printf("your weight on uranus is %.1f in lbs \n", weight);
+            }
+            if(selection == 2) {
+                weight = weight_to_uranus(weight_kg, 'k');
+                printf("your weight on uranus is %.1f in kg \n", weight);
+            }
+            vertical = planet_vertical(earth_vertical, 0.89);
+            printf("your vertical is %.1f inches on uranus \n", vertical);
+            break;
+            case 7 :
+            printf("would you like to use 1)lbs or 2)kg. Type the number of what you want");
+            scanf("%d", &selection);
+            if(selection == 1) {
+                weight = weight_to_neptune(weight_lbs, 'l');
+                printf("your weight on neptune is %.1f in lbs \n", weight);
+            }
+            if(selection == 2) {
+                weight = weight_to_neptune(weight_kg, 'k');
+                printf("your weight on neptune is %.1f in kg \n", weight);
+            }
+            vertical = planet_vertical(earth_vertical, 1.125);
+            printf("your vertical is %.1f inches on neptune \n", vertical);
+            break;
+            case 8 :
+            flag = 1;
+            break;
+        }
+    }
+    return 0;
+}
+
+
+double lbs_to_kg(double pounds) {
+    double kg = 0;
+    kg = pounds / 2.2046;
+    return kg;
+}
+
+double kg_to_lbs(double kilograms) {
+    double lbs = 0;
+    lbs = kilograms * 2.205;
+    return lbs;
+}
+
+double weight_to_mercury(double weight, char unit) {
+    if(unit == 'l' || unit == 'L') {
+        weight = lbs_to_kg(weight);
+    }
+    double mercury_weight = weight * 0.378;
+
+    if(unit == 'l' || unit == 'L') {
+        mercury_weight = kg_to_lbs(mercury_weight);
+    }
+    return mercury_weight;
+}
+
+double weight_to_venus(double weight, char unit) {
+    if(unit == 'l' || unit == 'L') {
+        weight = lbs_to_kg(weight);
+    }
+    double venus_weight = weight * 0.907;
+
+    if(unit == 'l' || unit == 'L') {
+        venus_weight = kg_to_lbs(venus_weight);
+    }
+    return venus_weight;
+}
+
+double weight_to_mars(double weight, char unit) {
+    if(unit == 'l' || unit == 'L') {
+        weight = lbs_to_kg(weight);
+    }
+    double mars_weight = weight * 0.377;
+
+    if(unit == 'l' || unit == 'L') {
+        mars_weight = kg_to_lbs(mars_weight);
+    }
+    return mars_weight;
+}
+
+double weight_to_jupiter(double weight, char unit) {
+    if(unit == 'l' || unit == 'L') {
+        weight = lbs_to_kg(weight);
+    }
+    double jupiter_weight = weight * 2.527;
+
+    if(unit == 'l' || unit == 'L') {
+        jupiter_weight = kg_to_lbs(jupiter_weight);
+    }
+    return jupiter_weight;
+}
+
+double weight_to_saturn(double weight, char unit) {
+    if(unit == 'l' || unit == 'L') {
+        weight = lbs_to_kg(weight);
+    }
+    double saturn_weight = weight * 1.064;
+
+    if(unit == 'l' || unit == 'L') {
+        saturn_weight = kg_to_lbs(saturn_weight);
+    }
+    return saturn_weight;
+}
+
+double weight_to_uranus(double weight, char unit) {
+    if(unit == 'l' || unit == 'L') {
+        weight = lbs_to_kg(weight);
+    }
+    double uranus_weight = weight * 0.89;
+
+    if(unit == 'l' || unit == 'L') {
+        uranus_weight = kg_to_lbs(uranus_weight);
+    }
+    return uranus_weight;
+}
+
+double weight_to_neptune(double weight, char unit) {
+    if(unit == 'l' || unit == 'L') {
+        weight = lbs_to_kg(weight);
+    }
+    double neptune_weight = weight * 1.125;
+
+    if(unit == 'l' || unit == 'L') {
+        neptune_weight = kg_to_lbs(neptune_weight);
+    }
+    return neptune_weight;
+}
+
+double planet_vertical(double earth_vertical, double gravity_factor) {
+    earth_vertical /= gravity_factor;
+    return earth_vertical;
+}
