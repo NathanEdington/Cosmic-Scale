@@ -1,5 +1,4 @@
 #include <stdio.h>
-//used ai to get the prototypes for the functions and that is it.
 double lbs_to_kg(double pounds);
 double kg_to_lbs(double kilograms);
 double weight_to_mercury(double weight, char unit);
